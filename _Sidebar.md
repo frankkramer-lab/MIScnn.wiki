@@ -6,17 +6,23 @@
 * [[Tutorials]]
 * [[Examples]]
 
-**Documentation**
+-----------------------
+
+**Documentation - Core**
 
 * [[Data I/O|Data-IO]]
 * [[Preprocessor]]
 * [[Data Augmentation|Data-Augmentation]]
 * [[Neural Network Model|Model]]
------------------------
 * [[Validation Techniques|Validation]]
+
+**Documentation - Interfaces**
+
 * [[Architectures]]
 * [[Metrics]]
 * [[Subfunctions]]
+
+-----------------------
 
 **Other**
 
