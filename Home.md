@@ -1,4 +1,4 @@
-Welcome to the MIScnn wiki!
+# STOP - Read this first
 
 This wiki is currently under construction!
 
@@ -18,28 +18,37 @@ MIScnn provides several core features:
 - Custom model, data I/O, pre-/postprocessing and metric support
 - Based on Keras with Tensorflow as backend
 
-[[https://github.com/frankkramer-lab/MIScnn/blob/master/docs/MIScnn.pipeline.png|alt=pipeline]]
-
 ## Philosophy of MIScnn
 
 **User friendliness:**  
-Keras is an API designed for human beings, not machines. It puts user experience front and center. Keras follows best practices for reducing cognitive load: it offers consistent & simple APIs, it minimizes the number of user actions required for common use cases, and it provides clear and actionable feedback upon user error.
+MIScnn is an intuitive API designed for human beings, not machines. With a stronger growing interest in medical imaging processing, building medical image segmentation pipelines shouldn't be like inventing the wheel for every new user. MIScnn offers consistent & simple APIs for minimizing the number of user actions required for common use cases.
 
 **Modularity:**  
-A model is understood as a sequence or a graph of standalone, fully configurable modules that can be plugged together with as few restrictions as possible. In particular, neural layers, cost functions, optimizers, initialization schemes, activation functions and regularization schemes are all standalone modules that you can combine to create new models.
+The general steps in medical image processing are identical in nearly all projects. Nevertheless, switching to another neural network architecture or data set format break most public available medical image processing software, today. MIScnn changes this situation! In particular, Data I/O, pre-/postprocessing functions, metrics and model architectures are standalone interfaces that you can easily switch.
 
 **Easy extensibility:**  
-New modules are simple to add (as new classes and functions), and existing modules provide ample examples. To be able to easily create new modules allows for total expressiveness, making Keras suitable for advanced research.
+New interfaces are simple to integrate into the MIScnn pipeline. Existing interfaces provide sample examples. Additionally, MIScnn provide Abstract Base Classes for all interfaces which helps defining the structure and setup of custom interfaces. This results into easy integration of user architectures or adapting MIScnn to your data structure.
 
 **Work with Python:**  
-No separate models configuration files in a declarative format. Models are described in Python code, which is compact, easier to debug, and allows for ease of extensibility.
+MIScnn can be used in Python code, which is compact, easier to debug, allow easier deployment and integration into workflows. The utilization of an intuitive framework guide to better understanding and customization instead of standalone blackbox software.
+
+## Pipeline visualization
+
+[[https://github.com/frankkramer-lab/MIScnn/blob/master/docs/MIScnn.pipeline.png|alt=pipeline]]
 
 ## Support
 
-asd
+For help on how to use MIScnn, check out the tutorials, examples and further documentation.
+
+If you have any problem or identified a bug, please use the ISSUES system of GitHub. Share your problems and contribute to improve MIScnn.
 
 ## Why this name, MIScnn?
 
-asd
+Maybe, you are asking yourself: What abbreviation MIScnn stands for?  
+The answer is quite simple: **M**edical **I**mage **S**egmentation with **C**onvolutional **N**eural **N**etworks and deep learning.
 
-Medical Image Segmentation with Convolutional Neural Networks and deep learning.
+Wondering what happened to the "deep learning" part and it wasn't named "MIScnndp"?   
+Also, a quite simple answer: No one would be able to pronounce it. ;)
+
+And how should I pronounce it correctly?  
+Answer: MIZ-C-N-N
