@@ -1,4 +1,7 @@
-## Examples Overview
+Examples are ... Jupyter Notebooks
+Can be displayed in GitHub
+
+## Overview
 
 | Data Set | Task | Jupyter Notebook  |
 |-------------|:--------------------:|:------:|
