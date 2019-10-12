@@ -1,12 +1,12 @@
 **Getting Started**
 
+* [[What is MIScnn?|Home]]
 * [[Install]]
-* [[What is MIScnn?|MIScnn]]
 * [[Basic Usage|Usage]]
 * [[Tutorials]]
 * [[Examples]]
 
-**Documentation - Classes**
+**Documentation**
 
 * [[Data I/O|Data-IO]]
 * [[Preprocessor]]
@@ -14,8 +14,6 @@
 * [[Neural Network Model|Model]]
 * [[Model Utilization|Model-Utilization]]
 * [[Validation Techniques|Validation]]
-
-
 * [[Architectures]]
 * [[Metrics]]
 * [[Subfunctions]]
@@ -23,4 +21,4 @@
 **Other**
 
 * [[How to Contribute|Contribute]]
-* [[Credits]]
+* [[Author and Contacts|Credits]]
