@@ -47,7 +47,7 @@ If you have any problem or identified a bug, please use the ISSUES system of Git
 Maybe, you are asking yourself: What abbreviation MIScnn stands for?  
 The answer is quite simple: **M**edical **I**mage **S**egmentation with **C**onvolutional **N**eural **N**etworks and deep learning.
 
-Wondering what happened to the "deep learning" part and it wasn't named "MIScnndp"?   
+Wondering what happened to the "deep learning" part and why it wasn't named "MIScnndp"?   
 Also, a quite simple answer: No one would be able to pronounce it. ;)
 
 And how should I pronounce it correctly?  
