@@ -12,7 +12,7 @@
 * [[Preprocessor]]
 * [[Data Augmentation|Data-Augmentation]]
 * [[Neural Network Model|Model]]
-
+-----------------------
 * [[Validation Techniques|Validation]]
 * [[Architectures]]
 * [[Metrics]]
