@@ -2,7 +2,10 @@
 
 This wiki is currently under construction!
 
-So, dead links to non existent pages (yet) are possible :o
+So, dead links to non existent pages (yet) and pages without content are possible :o
+
+I try to finish the Wiki in October/November.  
+I will also add a project in GitHub for more transparency what I'm currently doing/implementing.
 
 # Welcome to the MIScnn wiki!
 
