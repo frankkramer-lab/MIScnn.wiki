@@ -45,16 +45,17 @@ train(sample_list, epochs=20, iterations=None, callbacks=[])
 Fitting function for the Neural Network model using the provided list of sample indices.
 
 **Arguments:**
-- **a:** asd
-- **b:** asd
-- **c:** asd
+- **sample_list:**  A list of sample indicies which will be used for training.
+- **epochs:** Number of epochs. A single epoch is defined as one iteration through the complete data set.
+- **iterations:** Number of iterations (batches) in a single epoch.
+- **callbacks:** A list of Keras Callback classes for custom evaluation.
 
 **Returns:**  
-A Neural Network Model class object.
+None.
 
 **Example:**  
 ```python
-function
+model.train(sample_list[0:100], epochs=50)
 ```
 
 --------------------------------------------------------
@@ -62,22 +63,25 @@ function
 #### predict
 
 ```python
-get_indiceslist()
+predict(sample_list, direct_output=False)
 ```
 
-1-2 sentence description
+Prediction function for the Neural Network model. The fitted model will predict a segmentation for the provided list of sample indices.
 
 **Arguments:**
-- **a:** asd
-- **b:** asd
-- **c:** asd
+- **sample_list:**  A list of sample indicies for which a segmentation prediction will be computed.
+- **direct_output:** Boolean, whether computed predictions will be output as the return of this function or if the predictions will be saved with the save_prediction method defined in the provided Data I/O interface.
 
 **Returns:**  
-A Neural Network Model class object.
+None or a list of NumPy arrays containing predictions.
 
 **Example:**  
 ```python
-function
+# Passing output of predictions into Data I/O interface - (intended for disk storage)
+model.predict(sample_list[100:120])
+
+# Direct output of predictions into variable (memory)
+predictions = model.predict(sample_list[100:120], direct_output=True)
 ```
 
 --------------------------------------------------------
@@ -85,22 +89,27 @@ function
 #### evaluate
 
 ```python
-get_indiceslist()
+evaluate(training_samples, validation_samples, epochs=20,
+         iterations=None, callbacks=[]):
 ```
 
-1-2 sentence description
+Evaluation function for the Neural Network model using the provided lists of sample indices for training and validation. It is also possible to pass custom Callback classes in order to obtain more information.
 
 **Arguments:**
-- **a:** asd
-- **b:** asd
-- **c:** asd
+- **training_samples:**  A list of sample indicies which will be used for training.
+- **validation_samples:** A list of sample indicies which will be used for validation.
+- **epochs:** Number of epochs. A single epoch is defined as one iteration through the complete data set.
+- **iterations:** Number of iterations (batches) in a single epoch.
+- **callbacks:** A list of Keras Callback classes for custom evaluation.
 
 **Returns:**  
-A Neural Network Model class object.
+Keras history object (gathered fitting information and evaluation results of the validation).
 
 **Example:**  
 ```python
-function
+history = model.evaluate(training_samples=sample_list[0:80],
+                         validation_samples=sample_list[80:100],
+                         iterations=10)
 ```
 
 --------------------------------------------------------
@@ -108,22 +117,21 @@ function
 #### reset_weights
 
 ```python
-get_indiceslist()
+reset_weights()
 ```
 
-1-2 sentence description
+Re-initialize weights of the neural network model.
 
-**Arguments:**
-- **a:** asd
-- **b:** asd
-- **c:** asd
+**Arguments:** None.
 
-**Returns:**  
-A Neural Network Model class object.
+**Returns:**  None.
 
 **Example:**  
 ```python
-function
+# Fit weights of model
+model.train(sample_list[0:100], epochs=50)
+# Throw fitted weights away to default weights
+model.reset_weights()
 ```
 
 --------------------------------------------------------
@@ -131,22 +139,22 @@ function
 #### dump
 
 ```python
-get_indiceslist()
+dump(file_path)
 ```
 
-1-2 sentence description
+Dump neural network model and its weights to file.
 
 **Arguments:**
-- **a:** asd
-- **b:** asd
-- **c:** asd
+- **file_path:** Output path, at which the model will be stored.
 
-**Returns:**  
-A Neural Network Model class object.
+**Returns:**  None.
 
 **Example:**  
 ```python
-function
+# Fit weights of model
+model.train(sample_list[0:100], epochs=50)
+# Save fitted model for reusability
+model.dump("my_model.hdf5")
 ```
 
 --------------------------------------------------------
@@ -154,22 +162,23 @@ function
 #### load
 
 ```python
-get_indiceslist()
+load(file_path, custom_objects={}):
 ```
 
-1-2 sentence description
+Load neural network model and its weights from a file. After loading, the model will be compiled.
 
 **Arguments:**
-- **a:** asd
-- **b:** asd
-- **c:** asd
+- **file_path:** Input path, from which the model will be loaded.
+- **custom_objects:** Dictionary for custom objects for compiling (e.g. custom-defined metrics).
 
-**Returns:**  
-A Neural Network Model class object.
+**Returns:**  None.
 
 **Example:**  
 ```python
-function
+# Save fitted model for reusability
+model.load("my_model.hdf5")
+# Predict segmentation of some samples
+model.predict(sample_list[100:120])
 ```
 
 --------------------------------------------------------
