@@ -88,7 +88,7 @@ sample = data_io.sample_loader(index, load_seg=True)
 save_prediction(pred, index)
 ```
 
-1-2 sentence description
+Save a segmentation prediction into a file.
 
 **Arguments:**
 - **pred:** NumPy array containing a prediction.
