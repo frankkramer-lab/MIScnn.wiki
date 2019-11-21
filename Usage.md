@@ -97,20 +97,32 @@ Now, let's run a model training on our data set for 500 epochs and, afterwards, 
 ```python
 # Training the model with 80 samples for 500 epochs
 sample_list = data_io.get_indiceslist()
-model.train(sample_list[0:80], epochs=500)
+model.train(sample_list[30:120], epochs=500)
 
 # Predict the segmentation of 20 samples
-model.predict(sample_list[80:100])
+model.predict(sample_list[0:30])
 ```
 
 The predicted segmentation results will be passed to the Data I/O interface with the function save_prediction. The already implemented interfaces (like NiFTI interface) will store the predictions into files.
 
 #### 4) Results
 
+We used our fitted U-Net model and successfully predicted a segmentation for our Kidney Tumor CT image.  
+But how do we know, how good our segmentation is compared to the ground-truth?
+
+We have the possibility to calculate several different scores (like the already implemented variants of the Dice Similarity Coefficient), but for simplicity, we want to compare it manually by eye. MIScnn provides a simple function to create comparison images (and for 3D data GIFs).
+
 ```python
-#todo
-# use sample loader to load the prediction output and visualize it as a gif
+# Load the sample
+sample = data_io.sample_loader(sample_list[24], load_seg=True, load_pred=True)
+# Access image, truth and predicted segmentation data
+img, seg, pred = sample.img_data, sample.seg_data, sample.pred_data
+# Visualize the truth and prediction segmentation as a GIF
+from miscnn.utils.visualizer import visualize_evaluation
+visualize_evaluation(sample_list[24], img, seg, pred, "plot_directory/")
 ```
+
+[[https://github.com/frankkramer-lab/MIScnn/blob/master/docs/visualization.case_case_00024.gif|alt=result]]
 
 #### Complete Code
 
@@ -135,20 +147,28 @@ data_aug = miscnn.Data_Augmentation(cycles=1, scaling=True, rotations=True, elas
 pp = miscnn.Preprocessor(data_io, data_aug=data_aug, batch_size=2, analysis="patchwise-crop",
                          patch_shape=(80,160,160))
 
- # Import standard U-Net architecture and Soft Dice
- from miscnn.neural_network.architecture.unet.standard import Architecture
- from miscnn.neural_network.metrics import dice_soft
- unet_standard = Architecture()
+# Import standard U-Net architecture and Soft Dice
+from miscnn.neural_network.architecture.unet.standard import Architecture
+from miscnn.neural_network.metrics import dice_soft
+unet_standard = Architecture()
 
- # Create a deep learning neural network model with a standard U-Net architecture
- model = miscnn.Neural_Network(preprocessor=pp, architecture=unet_standard, loss=dice_soft)
+# Create a deep learning neural network model with a standard U-Net architecture
+model = miscnn.Neural_Network(preprocessor=pp, architecture=unet_standard, loss=dice_soft)
 
- # Training the model with 80 samples for 500 epochs
- sample_list = data_io.get_indiceslist()
- model.train(sample_list[0:80], epochs=500)
+# Training the model with 80 samples for 500 epochs
+sample_list = data_io.get_indiceslist()
+model.train(sample_list[0:80], epochs=500)
 
- # Predict the segmentation of 20 samples
- model.predict(sample_list[80:100])
+# Predict the segmentation of 20 samples
+model.predict(sample_list[80:100])
+
+# Load the sample
+sample = data_io.sample_loader(sample_list[80], load_seg=True, load_pred=True)
+# Access image, truth and predicted segmentation data
+img, seg, pred = sample.img_data, sample.seg_data, sample.pred_data
+# Visualize the truth and prediction segmentation as a GIF
+from miscnn.utils.visualizer import visualize_evaluation
+visualize_evaluation(sample_list[80], img, seg, pred, "plot_directory/")
 ```
 
 -----------------------------------------------------------------
