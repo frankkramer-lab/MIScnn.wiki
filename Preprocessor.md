@@ -11,7 +11,7 @@ and Data IO instance (optional also Data Augmentation instance).
 Preprocessor(data_io, batch_size, subfunctions=[],
              data_aug=Data_Augmentation(), prepare_subfunctions=False,
              prepare_batches=False, analysis="patchwise-crop",
-             patch_shape=None
+             patch_shape=None)
 ```
 
 Initialization function for creating a Preprocessor object.  
