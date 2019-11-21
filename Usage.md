@@ -66,13 +66,14 @@ In this case, we are using all possible augmentation techniques in order to run 
 
 ```python
 # Create and configure the Data Augmentation class
-data_aug = miscnn.Data_Augmentation(cycles=1, scaling=True, rotations=True, elastic_deform=True,
-                                    mirror=True, brightness=True, contrast=True, gamma=True,
-                                    gaussian_noise=True)
+data_aug = miscnn.Data_Augmentation(cycles=1, scaling=True, rotations=True,
+                                    elastic_deform=True, mirror=True,
+                                    brightness=True, contrast=True,
+                                    gamma=True, gaussian_noise=True)
 
 # Create and configure the Preprocessor class
-pp = miscnn.Preprocessor(data_io, data_aug=data_aug, batch_size=2, analysis="patchwise-crop",
-                         patch_shape=(80,160,160))
+pp = miscnn.Preprocessor(data_io, data_aug=data_aug, batch_size=2,
+                        analysis="patchwise-crop", patch_shape=(80,160,160))
 ```
 
 #### 3) Neural Network Model
@@ -89,7 +90,8 @@ from miscnn.neural_network.metrics import dice_soft
 unet_standard = Architecture()
 
 # Create a deep learning neural network model with a standard U-Net architecture
-model = miscnn.Neural_Network(preprocessor=pp, architecture=unet_standard, loss=dice_soft)
+model = miscnn.Neural_Network(preprocessor=pp, architecture=unet_standard,
+                              loss=dice_soft)
 ```
 
 Now, let's run a model training on our data set for 500 epochs and, afterwards, predict the segmentation of a sample using the fitted model.
@@ -139,13 +141,14 @@ data_path = "/home/mudomini/projects/kits19/data/"
 data_io = miscnn.Data_IO(interface, data_path)
 
 # Create and configure the Data Augmentation class
-data_aug = miscnn.Data_Augmentation(cycles=1, scaling=True, rotations=True, elastic_deform=True,
-                                    mirror=True, brightness=True, contrast=True, gamma=True,
-                                    gaussian_noise=True)
+data_aug = miscnn.Data_Augmentation(cycles=1, scaling=True, rotations=True,
+                                    elastic_deform=True, mirror=True,
+                                    brightness=True, contrast=True,
+                                    gamma=True, gaussian_noise=True)
 
 # Create and configure the Preprocessor class
-pp = miscnn.Preprocessor(data_io, data_aug=data_aug, batch_size=2, analysis="patchwise-crop",
-                         patch_shape=(80,160,160))
+pp = miscnn.Preprocessor(data_io, data_aug=data_aug, batch_size=2,
+                         analysis="patchwise-crop", patch_shape=(80,160,160))
 
 # Import standard U-Net architecture and Soft Dice
 from miscnn.neural_network.architecture.unet.standard import Architecture
@@ -153,7 +156,8 @@ from miscnn.neural_network.metrics import dice_soft
 unet_standard = Architecture()
 
 # Create a deep learning neural network model with a standard U-Net architecture
-model = miscnn.Neural_Network(preprocessor=pp, architecture=unet_standard, loss=dice_soft)
+model = miscnn.Neural_Network(preprocessor=pp, architecture=unet_standard,
+                              loss=dice_soft)
 
 # Training the model with 80 samples for 500 epochs
 sample_list = data_io.get_indiceslist()
