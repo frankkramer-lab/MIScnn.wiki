@@ -8,14 +8,18 @@ Bavaria, Germany
 
 ## How to cite / Author
 
-Dominik Müller and Frank Kramer. (2019)\
-MIScnn: A Framework for Medical Image Segmentation with Convolutional Neural Networks and Deep Learning.
+Dominik Müller and Frank Kramer. (2019)  
+MIScnn: A Framework for Medical Image Segmentation with Convolutional Neural Networks and Deep Learning.  
+arXiv e-print: [https://arxiv.org/abs/1910.09308](https://arxiv.org/abs/1910.09308)
 
 ```
 Article{miscnn,
   title={MIScnn: A Framework for Medical Image Segmentation with Convolutional Neural Networks and Deep Learning},
-  author={Dominik Müller, Frank Kramer},
-  year={2019}
+  author={Dominik Müller and Frank Kramer},
+  year={2019},
+  eprint={1910.09308},
+  archivePrefix={arXiv},
+  primaryClass={eess.IV}
 }
 ```
 
