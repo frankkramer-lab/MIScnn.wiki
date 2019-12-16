@@ -12,8 +12,6 @@ Any loss or metric function defined in Keras, in miscnn.neural_network.metrics o
 The loss function and metrics can be defined at the neural network model class initialization.  
 It is possible to pass the desired loss function with the 'loss' tag and the metrics within a standard python list with the 'metrics' tag.
 
-If no loss or metrics are provided, MIScnn uses the Tversky loss function and no metrics as default.
-
 ```python
 # Import desired loss functions or metrics
 from miscnn.neural_network.metrics import tversky_loss, dice_soft
@@ -25,12 +23,14 @@ model = Neural_Network(preprocessor=pp,
                        metrics=[dice_soft, keras.losses.categorical_crossentropy])
 ```
 
+If no loss or metrics are provided, MIScnn uses the Tversky loss function and no metrics as default.
+
 ## Available loss functions and metrics provided by MIScnn
 
 #### Tversky loss
 
-description 1 sentence  
-reference to tversky paper
+A generalized loss function based on the Tversky index to address the issue of data imbalance and achieve much better trade-off between precision and recall in training 3D fully convo- lutional deep neural networks.  
+Reference: https://arxiv.org/abs/1706.05721
 
 ```python
 from miscnn.neural_network.metrics import tversky_loss
@@ -39,34 +39,41 @@ model = Neural_Network(preprocessor=pp, loss=tversky_loss)
 
 #### Sum of Tversky loss and Cross-entropy
 
-description 1 sentence  
-reference to isensee  DSC and cross-entropy paper
+Based on the idea of Fabian Isensee et al. for using the sum of the Dice Similarity Coefficient and the Cross-Entropy, MIScnn implemented a loss function based on the sum of the Tversky loss & Cross-Entropy loss function.  
+Reference Fabian Isensee et al: http://arxiv.org/abs/1809.10486
 
 ```python
 from miscnn.neural_network.metrics import tversky_crossentropy
 model = Neural_Network(preprocessor=pp, loss=tversky_crossentropy)
 ```
 
-#### Dice Similarity Coefficient
+#### Dice Similarity Coefficient (DSC)
 
-asd
+The Dice Similarity Coefficient is one the most popular loss functions for training deep learning models in medical image segmentation. It has the ability the handle strong class imbalance which is common in medical imaging. The standard Dice Similarity Coefficient is suited for binary medical image segmentation problems.  
+Reference: ->  add wikipedia link
 
 ```python
-asd
+from miscnn.neural_network.metrics import dice_coefficient_loss
+model = Neural_Network(preprocessor=pp, loss=dice_coefficient_loss)
 ```
 
 #### Soft Dice Similarity Coefficient
 
-asd
+The Soft Dice Similarity Coefficient is an extension of the standard Dice Similarity Coeffcient. The only difference is, that the soft DSC is normalized on the number of classes. Therefore, the soft Dice Similarity Coefficient is more suited for multi-class (>2 classes) medical image segmentation problems.  
+Reference: ->  add wikipedia link
 
 ```python
-asd
+from miscnn.neural_network.metrics import dice_soft_loss
+model = Neural_Network(preprocessor=pp, loss=dice_soft_loss)
 ```
+
 
 #### Sum of Soft Dice Similarity Coefficient and Cross-entropy
 
-asd
+In diverse medical image segmentation challenges, the winner Fabian Isensee et al. is always using the sum of the soft Dice Similarity Coeffcient and the Cross-Entropy in order to achieve the best performance. Additionally, Fabian Isensee et al. also uses this loss function in his powerful software nnUnet.  
+Reference: http://arxiv.org/abs/1809.10486
 
 ```python
-asd
+from miscnn.neural_network.metrics import dice_crossentropy
+model = Neural_Network(preprocessor=pp, loss=dice_crossentropy)
 ```
