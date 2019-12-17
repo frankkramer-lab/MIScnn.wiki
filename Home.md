@@ -1,12 +1,3 @@
-# STOP - Read this first
-
-This wiki is currently under construction!
-
-So, dead links to non existent pages (yet) and pages without content are possible :o
-
-I try to finish the Wiki in October/November.  
-I will also add a project in GitHub for more transparency what I'm currently doing/implementing.
-
 # Welcome to the MIScnn wiki!
 
 The open-source Python library MIScnn is an intuitive API allowing fast setup of medical image segmentation pipelines with state-of-the-art convolutional neural network and deep learning models in just a few lines of code.
