@@ -37,6 +37,8 @@ from miscnn.neural_network.metrics import tversky_loss
 model = Neural_Network(preprocessor=pp, loss=tversky_loss)
 ```
 
+------------------
+
 #### Sum of Tversky loss and Cross-entropy
 
 Based on the idea of Fabian Isensee et al. for using the sum of the Dice Similarity Coefficient and the Cross-Entropy, MIScnn implemented a loss function based on the sum of the Tversky loss & Cross-Entropy loss function.  
@@ -46,6 +48,8 @@ Reference Fabian Isensee et al: http://arxiv.org/abs/1809.10486
 from miscnn.neural_network.metrics import tversky_crossentropy
 model = Neural_Network(preprocessor=pp, loss=tversky_crossentropy)
 ```
+
+------------------
 
 #### Dice Similarity Coefficient (DSC)
 
@@ -57,6 +61,8 @@ from miscnn.neural_network.metrics import dice_coefficient_loss
 model = Neural_Network(preprocessor=pp, loss=dice_coefficient_loss)
 ```
 
+------------------
+
 #### Soft Dice Similarity Coefficient
 
 The Soft Dice Similarity Coefficient is an extension of the standard Dice Similarity Coeffcient. The only difference is, that the soft DSC is normalized on the number of classes. Therefore, the soft Dice Similarity Coefficient is more suited for multi-class (>2 classes) medical image segmentation problems.  
@@ -67,6 +73,7 @@ from miscnn.neural_network.metrics import dice_soft_loss
 model = Neural_Network(preprocessor=pp, loss=dice_soft_loss)
 ```
 
+------------------
 
 #### Sum of Soft Dice Similarity Coefficient and Cross-entropy
 
@@ -77,3 +84,5 @@ Reference: http://arxiv.org/abs/1809.10486
 from miscnn.neural_network.metrics import dice_crossentropy
 model = Neural_Network(preprocessor=pp, loss=dice_crossentropy)
 ```
+
+------------------

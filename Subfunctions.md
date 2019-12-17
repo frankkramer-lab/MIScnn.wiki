@@ -41,6 +41,8 @@ sf_norm = Normalization(z_score=True)
 pp = Preprocessor(data_io, batch_size=2, subfunctions=[sf_norm])
 ```
 
+------------------
+
 #### Resizing
 
 A Resize Subfunction class which resizes an images according to a desired shape.
@@ -51,6 +53,8 @@ sf_resize = Resize(new_shape=(128,128,128))
 
 pp = Preprocessor(data_io, batch_size=2, subfunctions=[sf_resize])
 ```
+
+------------------
 
 #### Resampling
 
@@ -64,6 +68,8 @@ sf_resampling = Resampling(new_spacing=(3.22, 1.62, 1.62))
 pp = Preprocessor(data_io, batch_size=2, subfunctions=[sf_resampling])
 ```
 
+------------------
+
 #### Clipping
 
 A Clipping Subfunction class which can be used for clipping intensity pixel values on a certain range.
@@ -74,6 +80,8 @@ sf_clip = Clipping(min=25, max=75)
 
 pp = Preprocessor(data_io, batch_size=2, subfunctions=[sf_clip])
 ```
+
+------------------
 
 ## Creation of custom Subfunctions
 

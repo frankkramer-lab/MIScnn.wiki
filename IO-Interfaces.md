@@ -41,6 +41,8 @@ data_io = Data_IO(interface, data_path)
 
 ```
 
+------------------
+
 #### Image IO Interface
 
 Coming soon for PNG, JPEG and TIF
@@ -49,6 +51,8 @@ Coming soon for PNG, JPEG and TIF
 :)
 ```
 
+------------------
+
 #### DICOM IO Interface
 
 Coming soon for DICOM data
@@ -56,6 +60,8 @@ Coming soon for DICOM data
 ```python
 :)
 ```
+
+------------------
 
 #### Dictionary IO Interface
 
@@ -87,6 +93,8 @@ interface = Dictionary_interface(dict, channels=1,
 data_path = "/home/mudomini/MIScnn_tmp/"
 data_io = Data_IO(interface, data_path)
 ```
+
+------------------
 
 ## Creation of custom Data IO Interfaces
 
