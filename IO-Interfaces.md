@@ -1,21 +1,26 @@
-what is IO?
+The Data IO class provides functionality for handling all input and output processes of the imaging data, as well as the temporary backup of batches to the disk.
 
-several medical image formats
+Due to the large variety of different imaging formats, the user is required to provide an Data IO Interface for the correct format.  
+The aim of the IO Interface is to handle the loading and saving process of images in their specific formats and file structure.
 
-io interfaces in miscnn
+The Data IO Interface module enables MIScnn to handle a wide variety of imaging formats, as well as offers the possibility to integrate any user-required image format or data structure into the MIScnn pipeline.
 
 ## Usage of MIScnn Data IO Interfaces
 
-blabla usage
+The Data IO Interface can be passed to the Data IO class initialization. The Data IO class automatically uses the IO Interface for image loading and saving.
 
 ```python
 # Import desired Data IO Interface
-
+from data_loading.interfaces.nifti_io import NIFTI_interface
 
 # Initialize Data IO Interface
+interface = NIFTI_interface(pattern="case_00[0-9]+", channels=1,
+                            classes=3)
 
 # Pass Data IO Interface to Data IO class
-
+from data_loading.data_io import Data_IO
+data_path = "/home/mudomini/projects/KITS_challenge2019/kits19/data/"
+data_io = Data_IO(interface, data_path)
 ```
 
 ## Available Data IO Interfaces provided by MIScnn
@@ -39,6 +44,14 @@ data_io = Data_IO(interface, data_path)
 #### Image IO Interface
 
 Coming soon for PNG, JPEG and TIF
+
+```python
+:)
+```
+
+#### DICOM IO Interface
+
+Coming soon for DICOM data
 
 ```python
 :)
@@ -85,9 +98,9 @@ todo
 
 ## Abstract Base Class for Data IO Interfaces
 
-MIScnn also offers a documented Abstract Base Class for easier creating of custom Data IO Interfaces for your specific needs.
+MIScnn also offers a documented Abstract Base Class for simple creation of custom Data IO Interfaces for your specific needs.
 
-A Data IO Interface is a class which is based on the following structure:
+A Data IO Interface inherits the abstract_io class with the following methods: initialize, load_image, load_segmentation, load_prediction, save_prediction, load_details.
 
 ```python
 #-----------------------------------------------------#
