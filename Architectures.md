@@ -66,6 +66,93 @@ model = Neural_Network(preprocessor=pp, architecture=unet_plain)
 
 ------------------
 
+#### Residual U-Net
+
+The Residual variant of the popular U-Net architecture. It is an improved version of the standard U-Net and uses an additional add layer after each convolutional block (2x conv layers). Be aware, that a residual architecture requires additional GPU RAM.  
+Reference:  
+Zhang Zhengxin, Liu Qingjie, Wang Yunhong. 2018. Road Extraction by Deep Residual U-Net. IEEE Geoscience and Remote Sensing Letters.
+
+**Arguments:**  
+- **n_filters**: Number of filters in the first layer. Default 32.
+- **depth**: Number of layers of the U-Net structure. Default 4.
+- **activation**: Activation function for the final output layer. Default 'sigmoid'.
+- **batch_normalization**: Boolean option, whether batch normalization should be applied or not. Default True.
+
+**Example:**
+
+```python
+from miscnn.neural_network.architecture.unet.residual import Architecture
+unet_residual = Architecture()
+
+model = Neural_Network(preprocessor=pp, architecture=unet_residual)
+```
+
+------------------
+
+#### Compact U-Net
+
+The Compact variant of the popular U-Net architecture. It is an improved version of the standard U-Net and uses an additional concatenate layer after each convolutional block (2x conv layers). Be aware, that a compact architecture requires additional GPU RAM.  
+Reference: https://arxiv.org/pdf/1512.03385.pdf
+
+**Arguments:**  
+- **n_filters**: Number of filters in the first layer. Default 32.
+- **depth**: Number of layers of the U-Net structure. Default 4.
+- **activation**: Activation function for the final output layer. Default 'sigmoid'.
+- **batch_normalization**: Boolean option, whether batch normalization should be applied or not. Default True.
+
+**Example:**
+
+```python
+from miscnn.neural_network.architecture.unet.compact import Architecture
+unet_compact = Architecture()
+
+model = Neural_Network(preprocessor=pp, architecture=unet_compact)
+```
+
+------------------
+
+#### Dense U-Net
+
+The Dense variant of the popular U-Net architecture. It is an improved version of the standard U-Net and uses multiple concatenate layers in each convolutional block (2x conv layers). Be aware, that a dense architecture requires additional GPU RAM.  
+Reference: https://arxiv.org/pdf/1512.03385.pdf
+
+**Arguments:**  
+- **n_filters**: Number of filters in the first layer. Default 32.
+- **depth**: Number of layers of the U-Net structure. Default 4.
+- **activation**: Activation function for the final output layer. Default 'sigmoid'.
+- **batch_normalization**: Boolean option, whether batch normalization should be applied or not. Default True.
+
+**Example:**
+
+```python
+from miscnn.neural_network.architecture.unet.dense import Architecture
+unet_dense = Architecture()
+
+model = Neural_Network(preprocessor=pp, architecture=unet_dense)
+```
+
+------------------
+
+#### MultiRes U-Net
+
+The MultiRes variant of the popular U-Net architecture. It is an improved version of the standard U-Net and contains some small modifications to improve upon the already state-of-the-art U-Net model.  
+Reference:  
+Nabil Ibtehaz and M. Sohel Rahman. February 12, 2019. MultiResUNet : Rethinking the U-Net Architecture for Multimodal Biomedical Image Segmentation. Neural Networks: Volume 121, January 2020, Pages 74-87   
+
+**Arguments:**  
+- **activation**: Activation function for the final output layer. Default 'sigmoid'.
+
+**Example:**
+
+```python
+from miscnn.neural_network.architecture.unet.MultiRes import Architecture
+unet_multires = Architecture()
+
+model = Neural_Network(preprocessor=pp, architecture=unet_multires)
+```
+
+------------------
+
 ## Creation of custom Architectures
 
 todo
