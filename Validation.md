@@ -10,7 +10,7 @@ MIScnn provides the following three popular validation techniques: Cross-Validat
 cross_validation(sample_list, model, k_fold=3, epochs=20,
                  iterations=None, evaluation_path="evaluation",
                  draw_figures=True, run_detailed_evaluation=True,
-                 callbacks=[], direct_output=False)
+                 callbacks=[], save_models=True, direct_output=False)
 ```
 
 Function for an automatic k-fold Cross-Validation of the Neural Network model by running the whole pipeline several times with different data set combinations.
@@ -25,6 +25,7 @@ Function for an automatic k-fold Cross-Validation of the Neural Network model by
 - **draw_figures:** Boolean, whether evaluation figures should be automatically plotted in the evaluation directory.
 - **run_detailed_evaluation:** Boolean, whether a detailed evaluation (additional prediction) should be performed.
 - **callbacks:** A list of Callback classes for custom evaluation.
+- **save_models:** Boolean, whether fitted models should be stored or thrown away.
 - **direct_output:** Boolean, whether computed evaluations will be output as the return of this function or if the evaluations will be saved on disk in the evaluation directory.
 
 **Returns:**  
