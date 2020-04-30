@@ -20,7 +20,7 @@ from processing.subfunctions import Normalization
 from processing.subfunctions import Resampling
 
 # Initialize Subfunctions into a list
-sf_normalization = Normalization(z_score=True)
+sf_normalization = Normalization(mode="z-score")
 sf_resampling = Resampling(new_spacing=(3.22, 1.62, 1.62))
 sf = [sf_normalization, sf_resampling]
 
@@ -32,11 +32,20 @@ pp = Preprocessor(data_io, batch_size=2, subfunctions=sf)
 
 #### Intensity Value Normalization
 
-A Normalization Subfunction class which normalizes the intensity pixel values of an image using the Z-Score technique (default setting) or through scaling to [0,1].
+A Normalization Subfunction class which normalizes the intensity pixel values of an image using
+the Z-Score technique (default setting), through scaling to [0,1] or to grayscale [0,255].
+
+**Arguments:**  
+- **mode:** Mode which normalization approach should be performed.  
+
+**Possible modi:**
+- "z-score" for standardization according to the distribution
+- "minmax" for scaling the values to [0, 1]
+- "grayscale" for scaling the values to [0, 255]
 
 ```python
 from processing.subfunctions import Normalization
-sf_norm = Normalization(z_score=True)
+sf_norm = Normalization(mode="z-score")
 
 pp = Preprocessor(data_io, batch_size=2, subfunctions=[sf_norm])
 ```
@@ -79,6 +88,28 @@ from processing.subfunctions import Clipping
 sf_clip = Clipping(min=25, max=75)
 
 pp = Preprocessor(data_io, batch_size=2, subfunctions=[sf_clip])
+```
+
+------------------
+
+#### Padding
+
+A Padding Subfunction class which pads an images if required to a provided size.  
+An image will only be padded, if its shape is smaller than the minimum size.
+
+**Arguments:**  
+- **min_size:** Minimum shape of image. Every axis under this minimum size will be padded. (tuple of integers)
+- **pad_mode:** Mode for padding. See in NumPy pad(array, mode="constant") documentation. (string)
+- **pad_value_img:** Value which will be used in padding mode "constant". (integer)
+- **pad_value_seg:** Value which will be used in padding mode "constant". (integer)
+- **shape_must_be_divisible_by:** Ensure that new shape is divisibly by provided number. (integer)
+
+
+```python
+from processing.subfunctions import Padding
+sf_pad = Padding((64,64,64), shape_must_be_divisible_by=16)
+
+pp = Preprocessor(data_io, batch_size=2, subfunctions=[sf_pad])
 ```
 
 ------------------
