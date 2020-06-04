@@ -45,20 +45,36 @@ data_io = Data_IO(interface, data_path)
 
 #### Image IO Interface
 
-Coming soon for PNG, JPEG and TIF
+Data I/O Interface for JPEG, PNG and other common 2D image files.  
+Images are read by calling the imread function from the Pillow module.
 
-```python
-:)
+Expected file structure:
+```
+data/
+     imgname001/imaging.png
+                segmentation.png
+     imgname002/imaging.png
+                segmentation.png
+     imgname003/imaging.png
+                segmentation.png
+     ...
 ```
 
-------------------
+**Args:**
+- classes (int):          Number of classes of the segmentation
+- img_type (string):      Type of imaging. Options: "grayscale", "rgb"
+- img_format (string):    Imaging format: Popular formats: "png", "tif", "jpg"
 
-#### DICOM IO Interface
-
-Coming soon for DICOM data
+**Example:**
 
 ```python
-:)
+# Import Image IO Interface and initialize it
+from data_loading.interfaces import Image_interface
+interface = Image_interface(classes=2, img_type="grayscale", img_format="png")
+
+# Pass Interface to Data IO class
+data_path = "/home/mudomini/celltracking.MIScnn/data/"
+data_io = Data_IO(interface, data_path)
 ```
 
 ------------------
