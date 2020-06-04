@@ -2,9 +2,11 @@ The examples for MIScnn are implemented in Jupyter Notebooks. Jupyter Notebooks 
 
 ## Overview
 
-| Data Set | Task | Jupyter Notebook  |
+| Data Set | Task | Link  |
 |-------------|:--------------------:|:------:|
-| [KiTS19](#KiTS19) | 3-fold cross-validation | [KiTS19.ipynb](https://github.com/frankkramer-lab/MIScnn/blob/master/examples/KiTS19.ipynb) |
+| [KiTS19](#KiTS19) | 3-fold cross-validation on 3D images | [KiTS19.ipynb](https://github.com/frankkramer-lab/MIScnn/blob/master/examples/KiTS19.ipynb) |
+| [ISBI-CTC15](#ISBI-CTC15) | Leave-One-Out Validation on 2D images | [ISBI-CTC15.ipynb](https://github.com/frankkramer-lab/MIScnn/blob/master/examples/CellTracking.ipynb) |
+| [COVID-19](#COVID-19) | 5-fold cross-validation with 3D limited data | [Git Repository](https://github.com/muellerdo/covid19.MIScnn) |
 
 ## <a name="KiTS19"></a>Kidney Tumor Segmentation Challenge 2019 (KiTS19)
 
@@ -17,3 +19,24 @@ For all CT scans, a ground truth semantic segmentation was created by experts. T
 The CT scans were provided in NIfTI format in original resolution and also in interpolated resolution with slice thickness normalization.
 
 The data for the KITS19 challenge can be found here: https://github.com/neheller/kits19
+
+## <a name="ISBI-CTC15"></a>ISBI Cell Tracking Challenge 2015 (ISBI-CTC15)
+
+Segmenting and tracking moving cells in time-lapse video sequences is a challenging task, required for many applications in both scientific and industrial settings. Properly characterizing how cells change shapes and move as they interact with their surrounding environment is key to understanding the mechanobiology of cell migration and its multiple implications in both normal tissue development and many diseases. In this challenge, we objectively compare and evaluate state-of-the-art whole-cell and nucleus segmentation and tracking methods using both real (2D and 3D) time-lapse microscopy videos of cells and nuclei, along with computer-generated (2D and 3D) video sequences simulating whole cells and nuclei moving in realistic environments.
+
+Cell Tracking dataset: PhC-C2DH-U373  
+Source: http://celltrackingchallenge.net/2d-datasets/  
+Reference: Dr. S. Kumar. Department of Bioengineering, University of California at Berkeley, Berkeley CA (USA)
+
+The cell tracking data set consist of 34 2D images in TIFF format.  
+The images are glioblastoma-astrocytoma U373 cells on a polyacrylamide substrate.
+
+## <a name="COVID-19"></a>COVID-19 CT imaging data
+
+We used the public dataset from Ma et al. which consists of 20 annotated COVID-19 chest CT volumes⁠. Currently, this dataset is the only publicly available 3D volume set with annotated COVID-19 infection segmentation⁠.
+
+Each CT volume was first labeled by junior annotators, then refined by two radiologists with 5 years of experience and afterwards the annotations verified by senior radiologists with more than 10 years of experience⁠.
+
+The CT images were labeled into four classes: Background, lung left, lung right and COVID-19 infection.
+
+Reference: https://zenodo.org/record/3757476#.XqhRp_lS-5D
