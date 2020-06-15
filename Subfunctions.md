@@ -16,8 +16,7 @@ For predictions, the medical images will also be automatically postprocessed in 
 
 ```python
 # Import desired Subfunctions
-from processing.subfunctions import Normalization
-from processing.subfunctions import Resampling
+from miscnn.processing.subfunctions import Normalization, Resampling
 
 # Initialize Subfunctions into a list
 sf_normalization = Normalization(mode="z-score")
@@ -44,7 +43,7 @@ the Z-Score technique (default setting), through scaling to [0,1] or to grayscal
 - "grayscale" for scaling the values to [0, 255]
 
 ```python
-from processing.subfunctions import Normalization
+from miscnn.processing.subfunctions import Normalization
 sf_norm = Normalization(mode="z-score")
 
 pp = Preprocessor(data_io, batch_size=2, subfunctions=[sf_norm])
@@ -57,7 +56,7 @@ pp = Preprocessor(data_io, batch_size=2, subfunctions=[sf_norm])
 A Resize Subfunction class which resizes an images according to a desired shape.
 
 ```python
-from processing.subfunctions import Resize
+from miscnn.processing.subfunctions import Resize
 sf_resize = Resize(new_shape=(128,128,128))
 
 pp = Preprocessor(data_io, batch_size=2, subfunctions=[sf_resize])
@@ -71,7 +70,7 @@ A Resampling Subfunction class which resizes an images according to a desired vo
 This function only works with already cached "spacing" matrix in the detailed information dictionary of the sample.
 
 ```python
-from processing.subfunctions import Resampling
+from miscnn.processing.subfunctions import Resampling
 sf_resampling = Resampling(new_spacing=(3.22, 1.62, 1.62))
 
 pp = Preprocessor(data_io, batch_size=2, subfunctions=[sf_resampling])
@@ -84,7 +83,7 @@ pp = Preprocessor(data_io, batch_size=2, subfunctions=[sf_resampling])
 A Clipping Subfunction class which can be used for clipping intensity pixel values on a certain range.
 
 ```python
-from processing.subfunctions import Clipping
+from miscnn.processing.subfunctions import Clipping
 sf_clip = Clipping(min=25, max=75)
 
 pp = Preprocessor(data_io, batch_size=2, subfunctions=[sf_clip])
@@ -106,10 +105,31 @@ An image will only be padded, if its shape is smaller than the minimum size.
 
 
 ```python
-from processing.subfunctions import Padding
+from miscnn.processing.subfunctions import Padding
 sf_pad = Padding((64,64,64), shape_must_be_divisible_by=16)
 
 pp = Preprocessor(data_io, batch_size=2, subfunctions=[sf_pad])
+```
+
+------------------
+
+### Tansform_HU
+
+A transformation Subfunction class to which transforms raw CT pixel values to Hounsfield Units (HU).
+In order to transform an image, slope and intercept parameters must be provided. These can be derived from the original DICOM files of the CT scans.
+
+**Arguments:**  
+- **normalize:** If set to True, all HU values will be normalized between 0-1. (boolean)
+- **slope:** Slope values derived from the original DICOM files. (float)
+- **intercept:** intercept value derived from the original DICOM files. (float)
+- **clipScan_values:** all image values at the clipping parameter are set to 0 to eliminate of of scan pixels. (integer)
+- **minmaxBound:** Normalization boundaries (minimum, maximum). (tuple)
+
+```python
+from miscnn.processing.subfunctions import TransformHU
+sf_HU = TransformHU(True, minmaxBound = (-1000, 400))
+
+pp = Preprocessor(data_io, batch_size=2, subfunctions=[sf_HU])
 ```
 
 ------------------
