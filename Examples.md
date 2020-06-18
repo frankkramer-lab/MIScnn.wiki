@@ -6,7 +6,7 @@ The examples for MIScnn are implemented in Jupyter Notebooks. Jupyter Notebooks 
 |-------------|:--------------------:|:------:|
 | [KiTS19](#KiTS19) | 3-fold cross-validation on 3D images | [KiTS19.ipynb](https://github.com/frankkramer-lab/MIScnn/blob/master/examples/KiTS19.ipynb) |
 | [ISBI-CTC15](#ISBI-CTC15) | Leave-One-Out Validation on 2D images | [ISBI-CTC15.ipynb](https://github.com/frankkramer-lab/MIScnn/blob/master/examples/CellTracking.ipynb) |
-| [COVID-19](#COVID-19) | 5-fold cross-validation with 3D limited data | [Git Repository](https://github.com/muellerdo/covid19.MIScnn) |
+| [COVID-19](#COVID-19) | 5-fold cross-validation with 3D limited data | [Git Repository](https://github.com/frankkramer-lab/covid19.MIScnn) |
 
 ## <a name="KiTS19"></a>Kidney Tumor Segmentation Challenge 2019 (KiTS19)
 
