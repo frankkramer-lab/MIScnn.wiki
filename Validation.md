@@ -10,7 +10,7 @@ MIScnn provides the following three popular validation techniques: Cross-Validat
 cross_validation(sample_list, model, k_fold=3, epochs=20,
                  iterations=None, evaluation_path="evaluation",
                  draw_figures=True, run_detailed_evaluation=True,
-                 callbacks=[], save_models=True, direct_output=False)
+                 callbacks=[], save_models=True, return_output=False)
 ```
 
 Function for an automatic k-fold Cross-Validation of the Neural Network model by running the whole pipeline several times with different data set combinations.
@@ -26,10 +26,10 @@ Function for an automatic k-fold Cross-Validation of the Neural Network model by
 - **run_detailed_evaluation:** Boolean, whether a detailed evaluation (additional prediction) should be performed.
 - **callbacks:** A list of Callback classes for custom evaluation.
 - **save_models:** Boolean, whether fitted models should be stored or thrown away.
-- **direct_output:** Boolean, whether computed evaluations will be output as the return of this function or if the evaluations will be saved on disk in the evaluation directory.
+- **return_output:** Boolean, whether computed evaluations will be output as the return of this function or if the evaluations will be saved on disk in the evaluation directory.
 
 **Returns:**  
-None or validation results if direct_output is true. The variable validation_results is a list of Keras History objects containing all kinds of information. For each fold, a history object will created and appended to the list.
+None or validation results if return_output is true. The variable validation_results is a list of Keras History objects containing all kinds of information. For each fold, a history object will created and appended to the list.
 
 **Example:**  
 ```python
@@ -47,7 +47,7 @@ cross_validation(sample_list, model, k_fold=3, epochs=50)
 split_validation(sample_list, model, percentage=0.2, epochs=20,
                  iterations=None, evaluation_path="evaluation",
                  draw_figures=True, run_detailed_evaluation=True,
-                 callbacks=[], direct_output=False)
+                 callbacks=[], return_output=False)
 ```
 
 Function for an automatic Percentage-Split Validation of the Neural Network model by running the whole pipeline once with a test and train data set.
@@ -62,10 +62,10 @@ Function for an automatic Percentage-Split Validation of the Neural Network mode
 - **draw_figures:** Boolean, whether evaluation figures should be automatically plotted in the evaluation directory.
 - **run_detailed_evaluation:** Boolean, whether a detailed evaluation (additional prediction) should be performed.
 - **callbacks:** A list of Callback classes for custom evaluation.
-- **direct_output:** Boolean, whether computed evaluations will be output as the return of this function or if the evaluations will be saved on disk in the evaluation directory.
+- **return_output:** Boolean, whether computed evaluations will be output as the return of this function or if the evaluations will be saved on disk in the evaluation directory.
 
 **Returns:**  
-None or a Keras History objects if direct_output is true.
+None or a Keras History objects if return_output is true.
 
 **Example:**  
 ```python

@@ -100,7 +100,7 @@ None
 **Example:**  
 ```python
 index = "case_00000"
-prediction = model.predict([index], direct_output=True)[0]
+prediction = model.predict([index], return_output=True)[0]
 
 data_io.save_prediction(prediction, index)
 ```

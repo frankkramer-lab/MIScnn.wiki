@@ -63,14 +63,15 @@ model.train(sample_list[0:100], epochs=50)
 #### predict
 
 ```python
-predict(sample_list, direct_output=False)
+predict(sample_list, return_output=False)
 ```
 
 Prediction function for the Neural Network model. The fitted model will predict a segmentation for the provided list of sample indices.
 
 **Arguments:**
 - **sample_list:**  A list of sample indicies for which a segmentation prediction will be computed.
-- **direct_output:** Boolean, whether computed predictions will be output as the return of this function or if the predictions will be saved with the save_prediction method defined in the provided Data I/O interface.
+- **return_output:** Boolean, whether computed predictions will be output as the return of this function or if the predictions will be saved with the save_prediction method defined in the provided Data I/O interface.
+- **activation_output:** Parameter which decides, if model output (activation function, normally softmax) will be saved/outputed (if FALSE) or if the resulting class label (argmax) should be outputed.
 
 **Returns:**  
 None or a list of NumPy arrays containing predictions.
@@ -81,7 +82,7 @@ None or a list of NumPy arrays containing predictions.
 model.predict(sample_list[100:120])
 
 # Direct output of predictions into variable (memory)
-predictions = model.predict(sample_list[100:120], direct_output=True)
+predictions = model.predict(sample_list[100:120], return_output=True)
 ```
 
 --------------------------------------------------------
