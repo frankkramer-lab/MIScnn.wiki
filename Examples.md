@@ -7,6 +7,7 @@ The examples for MIScnn are implemented in Jupyter Notebooks. Jupyter Notebooks 
 | [KiTS19](#KiTS19) | 3-fold cross-validation on 3D images | [KiTS19.ipynb](https://github.com/frankkramer-lab/MIScnn/blob/master/examples/KiTS19.ipynb) |
 | [ISBI-CTC15](#ISBI-CTC15) | Leave-One-Out Validation on 2D images | [ISBI-CTC15.ipynb](https://github.com/frankkramer-lab/MIScnn/blob/master/examples/CellTracking.ipynb) |
 | [COVID-19](#COVID-19) | 5-fold cross-validation with 3D limited data | [Git Repository](https://github.com/frankkramer-lab/covid19.MIScnn) |
+| [LCTSC](#LCTSC) | Split-Validation with DICOM data | [LCTSC_DICOMInterface.ipynb](https://github.com/frankkramer-lab/MIScnn/blob/master/examples/LCTSC_DICOMInterface.ipynb) |
 
 ## <a name="KiTS19"></a>Kidney Tumor Segmentation Challenge 2019 (KiTS19)
 
@@ -40,3 +41,16 @@ Each CT volume was first labeled by junior annotators, then refined by two radio
 The CT images were labeled into four classes: Background, lung left, lung right and COVID-19 infection.
 
 Reference: https://zenodo.org/record/3757476#.XqhRp_lS-5D
+
+## <a name="LCTSC"></a>Lung CT Segmentation Challenge (LCTSC)
+
+This data set was provided in association with a challenge competition and related conference session conducted at the AAPM 2017 Annual Meeting.
+ 
+The dataset consists of 60 cases and includes computed tomography (CT) images and Radiation Therapy (RT) structure sets in the DICOM format. The structure files contain the following delineations:
+- Esophagus
+- Heart
+- Left Lung
+- Right Lung
+- Spinal Cord
+
+Source: https://wiki.cancerimagingarchive.net/display/Public/Lung+CT+Segmentation+Challenge+2017
