@@ -77,6 +77,57 @@ data_path = "/home/mudomini/celltracking.MIScnn/data/"
 data_io = Data_IO(interface, data_path)
 ```
 
+
+------------------
+
+#### DICOM IO Interface
+
+Data I/O Interface for 3D imaging data encoded as DICOM.  
+Volumes are read by utilizing the pydicom & SimpleITK module.
+
+Expected file structure:
+```
+ data/
+      imgname001/
+              any_id/
+                      000000.dcm
+                      000001.dcm
+                      ...
+                      000139.dcm
+              annotation_tag.any_id/
+                      000000.dcm
+      imgname002/
+              0.000000-CT2p2b2 50 Ex-45938/
+                      000000.dcm
+                      000001.dcm
+                      ...
+                      000160.dcm
+              annotation_tag.simplified-15042/
+                      000000.dcm
+      ...
+```
+
+**Args:**
+- classes (int):                Number of classes of the segmentation.
+- channels (int):               Number of channels of the input images.
+- three_dim (boolean):          3D volume if True.
+- mask_background (int):        Determines the value of the background pixels.
+- structure_dict (dictionary):  Dictionary containg ROI names.
+- annotation_tag (string):      String to identify annotation series.
+
+**Example:**
+
+```python
+# Import DICOM IO Interface and initialize it
+from data_loading.interfaces import DICOM_interface
+interface = DICOM_interface(structure_dict={"Lung_L": 1, "Lung_R": 2},
+                            classes=3, annotation_tag="annotation_tag")
+
+# Pass Interface to Data IO class
+data_path = "/home/mudomini/LCTSC/"
+data_io = Data_IO(interface, data_path)
+```
+
 ------------------
 
 #### Dictionary IO Interface
