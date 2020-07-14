@@ -6,6 +6,8 @@ The already implemented models are highly configurable by definable number of ne
 
 Besides the flexibility in switching between already implemented models, the open model interface enables the ability for custom deep learning model implementations and simple integrating these custom models into the MIScnn pipeline.
 
+[[https://github.com/frankkramer-lab/MIScnn/blob/master/docs/Model_Creation.png|alt=architectures]]
+
 ## Usage of MIScnn Architectures
 
 An Architecture can be passed to the Neural Network class initialization. The Neural Network class automatically uses provided Architecture as model.
