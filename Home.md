@@ -1,4 +1,4 @@
-# Welcome to the MIScnn wiki!
+[[https://github.com/frankkramer-lab/MIScnn/blob/master/docs/logo_long.png|alt=logo_long]]
 
 The open-source Python library MIScnn is an intuitive API allowing fast setup of medical image segmentation pipelines with state-of-the-art convolutional neural network and deep learning models in just a few lines of code.
 
