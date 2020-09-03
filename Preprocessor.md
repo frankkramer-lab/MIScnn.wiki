@@ -11,7 +11,7 @@ and Data IO instance (optional also Data Augmentation instance).
 Preprocessor(data_io, batch_size, subfunctions=[],
              data_aug=Data_Augmentation(), prepare_subfunctions=False,
              prepare_batches=False, analysis="patchwise-crop",
-             patch_shape=None)
+             patch_shape=None, use_multiprocessing=False)
 ```
 
 Initialization function for creating a Preprocessor object.  
@@ -25,9 +25,16 @@ Initialization function for creating a Preprocessor object.
 - **prepare_batches:** Boolean, whether all batches should be prepared and backup to disk before starting the training (True), or should the batches be created during runtime? (False).
 - **analysis:** String. Modus selection of analysis type. Options: ["fullimage", "patchwise-crop", "patchwise-grid"]
 - **patch_shape:** Integer tuple. Size and shape of a patch.
+- **use_multiprocessing:** Boolean. Uses multi-threading to prepare subfunctions if True (parallelized).
 
 **Returns:**  
 A Preprocessor class object. Have to be passed to the Neural Network Model class.
+
+**Additional Class Variables:**
+- **mp_threads:** Number of threads used to prepare subfunctions if use_multiprocessing is set to True. Default: 5.
+- **patchwise_overlap:** Tuple of integers which defines the overlap between adjuncted patches. Default: (0,0,0).
+- **patchwise_skip_blanks:** Boolean option. In patchwise_analysis, patches, containing only the background annotation, can be skipped with this option. This result into only training on relevant patches and ignore patches without any information. Default: False.
+- **patchwise_skip_class:** Class, which will be skipped if patchwise_skip_blanks is True. Default: 0.
 
 **Additional Information:**  
 Modus selection of analysis type. The analysis type will define how patches are created.
@@ -45,6 +52,8 @@ sf = [Clipping(min=-100, max=500), Normalization(z_score=True), Resampling((3.22
 pp = Preprocessor(data_io, data_aug=None, batch_size=2, subfunctions=sf,
                   prepare_subfunctions=True, prepare_batches=False,
                   analysis="patchwise-crop", patch_shape=(80,160,160))
+
+pp.patchwise_overlap = (40, 80, 80)
 ```
 
 --------------------------------------------------------
