@@ -152,12 +152,12 @@ pp = miscnn.Preprocessor(data_io, data_aug=data_aug, batch_size=2,
 
 # Import standard U-Net architecture and Soft Dice
 from miscnn.neural_network.architecture.unet.standard import Architecture
-from miscnn.neural_network.metrics import dice_soft
+from miscnn.neural_network.metrics import dice_soft_loss
 unet_standard = Architecture()
 
 # Create a deep learning neural network model with a standard U-Net architecture
 model = miscnn.Neural_Network(preprocessor=pp, architecture=unet_standard,
-                              loss=dice_soft)
+                              loss=dice_soft_loss)
 
 # Training the model with 80 samples for 500 epochs
 sample_list = data_io.get_indiceslist()
