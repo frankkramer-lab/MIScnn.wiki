@@ -157,11 +157,29 @@ model = Neural_Network(preprocessor=pp, architecture=unet_multires)
 
 ## Creation of custom Architectures
 
-todo
+Check out this tutorial for an detailed explanation on how to integrate cusotm architectures into MIScnn: [Custom_Architecture.ipynb](https://github.com/frankkramer-lab/MIScnn/blob/master/tutorials/Custom_Architecture.ipynb) 
 
-```python
-todo
+MIScnn utilizes the subpackage Keras of Tensorflow for designing/defining architectures.
+Therefore, we have to use the Keras layers.
+
+You can find an extensive documentation of the Keras layers in the Tensorflow API:  
+https://www.tensorflow.org/api_docs/python/tf/keras/layers
+
+
+In order to create a new architecture, which is compatibile with MIScnn, it is required to create a architecture class. The architecture class has to contain the following three class functions:
+
+
 ```
+class Abstract_Architecture():
+    __init__                Object initialization function
+    create_model_2D:        Creating a 2D Keras model (for 2D data)
+    create_model_3D:        Creating a 3D Keras model (for 3D data)
+```
+
+Depending on your dataset (settings of your Data IO interface), MIScnn will call the create_model_2D or create_model_3D function to obtain the corresponding model.
+
+The __init__ function will be called by yourself when setting up the pipeline (Exactly as we did it previously with the imported standard U-Net). This gives you the opportunity to pass your own variables into your architecture class. A common use case would be to implement boolean tags if you want to include dropout or batch normalization layers in your architecture.  
+BUT: This is all optional. In our example, we don't specify anything init function, because you probably won't need it.
 
 ## Abstract Base Class for Architectures
 
