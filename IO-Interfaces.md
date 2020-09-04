@@ -29,6 +29,18 @@ data_io = Data_IO(interface, data_path)
 
 Data I/O Interface for NIfTI files. The Neuroimaging Informatics Technology Initiative file format is designed to contain brain images from e.g. magnetic resonance tomography. Nevertheless, it is currently broadly used for any 3D medical image data.
 
+Expected file structure:
+```
+data/
+     sample001/imaging.nii.gz
+               segmentation.nii.gz
+     sample002/imaging.nii.gz
+               segmentation.nii.gz
+     sample003/imaging.nii.gz
+               segmentation.nii.gz
+     ...
+```
+
 ```python
 # Import NIfTI IO Interface and initialize it
 from data_loading.interfaces.nifti_io import NIFTI_interface
