@@ -10,7 +10,7 @@ With an initialized Neural Network model instance, it is possible to run trainin
 Neural_Network(preprocessor, architecture=Architecture(),
                loss=tversky_loss, metrics=[dice_soft],
                learninig_rate=0.0001, batch_queue_size=2,
-               workers=1, gpu_number=1)
+               workers=1, multi_gpu=False)
 ```
 
 Initialization function for creating a Neural Network (model) object.
@@ -23,7 +23,7 @@ Initialization function for creating a Neural Network (model) object.
 - **learninig_rate:** Learning rate in which weights of the neural network will be updated.
 - **batch_queue_size:** The batch queue size is the number of previously prepared batches in the cache during runtime.
 - **workers:** Number of workers/threads which preprocess batches during runtime.
-- **gpu_number:** Number of GPUs, which will be used for training.
+- **multi_gpu:** Parameter which decides, if multiple gpus will be used for training (Distributed training).
 
 **Returns:**  
 A Neural Network Model class object.
