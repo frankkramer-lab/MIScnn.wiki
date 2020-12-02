@@ -28,6 +28,7 @@ model = Neural_Network(preprocessor=pp, architecture=unet_residual)
 #### Standard U-Net
 
 The popular and state-of-the-art architecture of medical image segmentation is the standard U-Net. The architecture consists of a contracting path to capture context and a symmetric expanding path that enables precise localization.  
+
 Reference:  
 Olaf Ronneberger, Philipp Fischer, Thomas Brox. 18 May 2015. U-Net: Convolutional Networks for Biomedical Image Segmentation. MICCAI 2015
 
@@ -77,6 +78,7 @@ model = Neural_Network(preprocessor=pp, architecture=unet_plain)
 #### Residual U-Net
 
 The Residual variant of the popular U-Net architecture. It is an improved version of the standard U-Net and uses an additional add layer after each convolutional block (2x conv layers). Be aware, that a residual architecture requires additional GPU RAM.  
+
 Reference:  
 Zhang Zhengxin, Liu Qingjie, Wang Yunhong. 2018. Road Extraction by Deep Residual U-Net. IEEE Geoscience and Remote Sensing Letters.  
 https://arxiv.org/pdf/1711.10684.pdf  
@@ -106,8 +108,10 @@ model = Neural_Network(preprocessor=pp, architecture=unet_residual)
 #### Compact U-Net
 
 The Compact variant of the popular U-Net architecture. It is an improved version of the standard U-Net and uses an additional concatenate layer after each convolutional block (2x conv layers). Be aware, that a compact architecture requires additional GPU RAM.  
+
 Reference:  
-Kolařík, Martin & Burget, Radim & Uher, Vaclav & Riha, Kamil & Dutta, Malay. (2019). Optimized High Resolution 3D Dense-U-Net Network for Brain and Spine Segmentation. Applied Sciences. 9. 404. 10.3390/app9030404.
+Kolařík, Martin & Burget, Radim & Uher, Vaclav & Riha, Kamil & Dutta, Malay. (2019). Optimized High Resolution 3D Dense-U-Net Network for Brain and Spine Segmentation. Applied Sciences. 9. 404. 10.3390/app9030404.  
+https://www.mdpi.com/2076-3417/9/3/404
 
 Note: Patch/Image shape should be divisible by 2^depth (2^4 by default)  
 Recommended patch shape: 160x160x80
@@ -132,8 +136,10 @@ model = Neural_Network(preprocessor=pp, architecture=unet_compact)
 #### Dense U-Net
 
 The Dense variant of the popular U-Net architecture. It is an improved version of the standard U-Net and uses multiple concatenate layers in each convolutional block (2x conv layers). Be aware, that a dense architecture requires additional GPU RAM.  
+
 Reference:  
-Kolařík, Martin & Burget, Radim & Uher, Vaclav & Riha, Kamil & Dutta, Malay. (2019). Optimized High Resolution 3D Dense-U-Net Network for Brain and Spine Segmentation. Applied Sciences. 9. 404. 10.3390/app9030404.
+Kolařík, Martin & Burget, Radim & Uher, Vaclav & Riha, Kamil & Dutta, Malay. (2019). Optimized High Resolution 3D Dense-U-Net Network for Brain and Spine Segmentation. Applied Sciences. 9. 404. 10.3390/app9030404.  
+https://www.mdpi.com/2076-3417/9/3/404
 
 Note: Patch/Image shape should be divisible by 2^depth (2^4 by default)  
 Recommended patch shape: 160x160x80
@@ -158,6 +164,7 @@ model = Neural_Network(preprocessor=pp, architecture=unet_dense)
 #### MultiRes U-Net
 
 The MultiRes variant of the popular U-Net architecture. It is an improved version of the standard U-Net and contains some small modifications to improve upon the already state-of-the-art U-Net model.  
+
 Reference:  
 Nabil Ibtehaz and M. Sohel Rahman. February 12, 2019. MultiResUNet : Rethinking the U-Net Architecture for Multimodal Biomedical Image Segmentation. Neural Networks: Volume 121, January 2020, Pages 74-87   
 
