@@ -8,6 +8,7 @@ The examples for MIScnn are implemented in Jupyter Notebooks. Jupyter Notebooks 
 | [ISBI-CTC15](#ISBI-CTC15) | Leave-One-Out Validation on 2D images | [ISBI-CTC15.ipynb](https://github.com/frankkramer-lab/MIScnn/blob/master/examples/CellTracking.ipynb) |
 | [COVID-19](#COVID-19) | 5-fold cross-validation with 3D limited data | [Git Repository](https://github.com/frankkramer-lab/covid19.MIScnn) |
 | [LCTSC](#LCTSC) | Split-Validation with DICOM data | [LCTSC_DICOMInterface.ipynb](https://github.com/frankkramer-lab/MIScnn/blob/master/examples/LCTSC_DICOMInterface.ipynb) |
+| [RetinalSeg](#RetinalSeg) | Segmentation of blood vessels in retinal images | [RetinalSeg.student.ipynb](https://github.com/frankkramer-lab/MIScnn/blob/master/examples/RetinalSeg.student.ipynb) |
 
 ## <a name="KiTS19"></a>Kidney Tumor Segmentation Challenge 2019 (KiTS19)
 
@@ -36,16 +37,14 @@ The images are glioblastoma-astrocytoma U373 cells on a polyacrylamide substrate
 
 We used the public dataset from Ma et al. which consists of 20 annotated COVID-19 chest CT volumes⁠. Currently, this dataset is the only publicly available 3D volume set with annotated COVID-19 infection segmentation⁠.
 
-Each CT volume was first labeled by junior annotators, then refined by two radiologists with 5 years of experience and afterwards the annotations verified by senior radiologists with more than 10 years of experience⁠.
-
-The CT images were labeled into four classes: Background, lung left, lung right and COVID-19 infection.
+Each CT volume was first labeled by junior annotators, then refined by two radiologists with 5 years of experience and afterwards the annotations verified by senior radiologists with more than 10 years of experience⁠. The CT images were labeled into four classes: Background, lung left, lung right and COVID-19 infection.
 
 Reference: https://zenodo.org/record/3757476#.XqhRp_lS-5D
 
 ## <a name="LCTSC"></a>Lung CT Segmentation Challenge (LCTSC)
 
 This data set was provided in association with a challenge competition and related conference session conducted at the AAPM 2017 Annual Meeting.
- 
+
 The dataset consists of 60 cases and includes computed tomography (CT) images and Radiation Therapy (RT) structure sets in the DICOM format. The structure files contain the following delineations:
 - Esophagus
 - Heart
@@ -54,3 +53,10 @@ The dataset consists of 60 cases and includes computed tomography (CT) images an
 - Spinal Cord
 
 Source: https://wiki.cancerimagingarchive.net/display/Public/Lung+CT+Segmentation+Challenge+2017
+
+## <a name="RetinalSeg"></a>Segmentation of blood vessels in retinal images
+
+The DRIVE database has been established to enable comparative studies on segmentation of blood vessels in retinal images. Retinal vessel segmentation and delineation of morphological attributes of retinal blood vessels, such as length, width, tortuosity, branching patterns and angles are utilized for the diagnosis, screening, treatment, and evaluation of various cardiovascular and ophthalmologic diseases such as diabetes, hypertension, arteriosclerosis and chorodial neovascularization. Automatic detection and analysis of the vasculature can assist in the implementation of screening programs for diabetic retinopathy, can aid research on the relationship between vessel tortuosity and hypertensive retinopathy, vessel diameter measurement in relation with diagnosis of hypertension, and computer-assisted laser surgery. Automatic generation of retinal maps and extraction of branch points have been used for temporal or multimodal image registration and retinal image mosaic synthesis. Moreover, the retinal vascular tree is found to be unique for each individual and can be used for biometric identification.
+
+Reference: https://drive.grand-challenge.org/DRIVE/  
+Data Source: https://www.kaggle.com/andrewmvd/drive-digital-retinal-images-for-vessel-extraction
