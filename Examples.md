@@ -9,6 +9,7 @@ The examples for MIScnn are implemented in Jupyter Notebooks. Jupyter Notebooks 
 | [COVID-19](#COVID-19) | 5-fold cross-validation with 3D limited data | [Git Repository](https://github.com/frankkramer-lab/covid19.MIScnn) |
 | [LCTSC](#LCTSC) | Split-Validation with DICOM data | [LCTSC_DICOMInterface.ipynb](https://github.com/frankkramer-lab/MIScnn/blob/master/examples/LCTSC_DICOMInterface.ipynb) |
 | [RetinalSeg](#RetinalSeg) | Segmentation of blood vessels in retinal images | [RetinalSeg.student.ipynb](https://github.com/frankkramer-lab/MIScnn/blob/master/examples/RetinalSeg.student.ipynb) |
+| [BraTS2020](#BraTS2020) | Segmentation of brain tumor in MRI scans | [BraTS2020.ipynb](https://github.com/frankkramer-lab/MIScnn/blob/master/examples/BraTS2020.ipynb) |
 
 ## <a name="KiTS19"></a>Kidney Tumor Segmentation Challenge 2019 (KiTS19)
 
@@ -60,3 +61,12 @@ The DRIVE database has been established to enable comparative studies on segment
 
 Reference: https://drive.grand-challenge.org/DRIVE/  
 Data Source: https://www.kaggle.com/andrewmvd/drive-digital-retinal-images-for-vessel-extraction
+
+## <a name="BraTS2020"></a>Segmentation of brain tumor in MRI scans
+
+Glioma, and particularly glioblastoma, and diffuse astrocytic glioma with molecular features of glioblastoma (WHO Grade 4 astrocytoma), are the most common and aggressive malignant primary tumor of the central nervous system in adults, with extreme intrinsic heterogeneity in appearance, shape, and histology. Glioblastoma patients have very poor prognosis, and the current standard of care comprises surgery, followed by radiotherapy and chemotherapy. MGMT (O[6]-methylguanine-DNA methyltransferase) is a DNA repair enzyme that the methylation of its promoter in newly diagnosed glioblastoma has been identified as a favorable prognostic factor and a predictor of chemotherapy response. Thus determination of MGMT promoter methylation status in newly diagnosed glioblastoma can influence treatment decision making.
+
+The International Brain Tumor Segmentation (BraTS) Challenges —which have been running since 2012— assess state-of-the-art machine learning methods used for brain tumor image analysis in mpMRI scans.
+BraTS has always been focusing on the evaluation of state-of-the-art methods for the segmentation of brain tumors in multimodal magnetic resonance imaging (MRI) scans. BraTS 2020 utilizes multi-institutional pre-operative MRI scans and primarily focuses on the segmentation (Task 1) of intrinsically heterogeneous (in appearance, shape, and histology) brain tumors, namely gliomas. Furthemore, to pinpoint the clinical relevance of this segmentation task, BraTS’20 also focuses on the prediction of patient overall survival (Task 2), and intends to evaluate the algorithmic uncertainty in tumor segmentations (Task 3).
+
+Source: https://www.med.upenn.edu/cbica/brats2020/
