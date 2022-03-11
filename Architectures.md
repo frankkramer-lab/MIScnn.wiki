@@ -182,6 +182,69 @@ model = Neural_Network(preprocessor=pp, architecture=unet_multires)
 
 ------------------
 
+#### Attention U-Net
+
+The Standard variant of the popular Attention U-Net architecture.  
+
+Reference:  
+Oktay, Ozan & Schlemper, Jo & Folgoc, Loic & Lee, Matthew & Heinrich, Mattias & Misawa, Kazunari & Mori, Kensaku & McDonagh, Steven & Hammerla, Nils & Kainz, Bernhard & Glocker, Ben & Rueckert, Daniel. (2018). Attention U-Net: Learning Where to Look for the Pancreas.  
+
+**Example:**
+
+```python
+from miscnn.neural_network.architecture.unet.attention import Architecture
+unet_attention = Architecture()
+
+model = Neural_Network(preprocessor=pp, architecture=unet_attention)
+```
+
+------------------
+
+#### Residual Attention U-Net Standard
+
+The U-Net architecture with attention and residual connections.  
+
+Reference:  
+Dr. Sreenivas Bhattiprolu. 14 Juli 2021.  
+https://github.com/bnsreenu/python_for_microscopists/blob/master/224_225_226_mito_segm_using_various_unet_models.py
+
+**Example:**
+
+```python
+from miscnn.neural_network.architecture.unet.attention_residual import Architecture
+unet_ar = Architecture()
+
+model = Neural_Network(preprocessor=pp, architecture=unet_ar)
+```
+
+------------------
+
+#### U-Net Multi-Path
+
+The Multi-Path variant of the popular U-Net architecture.
+
+All strides defined as keys in self.feature.maps should be coherent
+i.e. resulting in the compatible feature maps which one can concatenate
+along the kernel/filter axis. The number of paths in self.feature_maps
+is not bound and only is restricted by input dimensions and compute power.
+
+The MultiRes variant of the popular U-Net architecture.  
+It is an improved version of the standard U-Net and contains some small modifications to improve upon the already state-of-the-art U-Net model.  
+
+Reference:  
+Jumutc, Vilen, Dmitrijs Bļizņuks, and Alexey Lihachev. 2022. "Multi-Path U-Net Architecture for Cell and Colony-Forming Unit Image Segmentation" Sensors 22, no. 3: 990. https://doi.org/10.3390/s22030990
+
+**Example:**
+
+```python
+from miscnn.neural_network.architecture.unet.multiPath import Architecture
+unet_multiPath = Architecture()
+
+model = Neural_Network(preprocessor=pp, architecture=unet_multiPath)
+```
+
+------------------
+
 ## Creation of custom Architectures
 
 Check out this tutorial for an detailed explanation on how to integrate cusotm architectures into MIScnn: [Custom_Architecture.ipynb](https://github.com/frankkramer-lab/MIScnn/blob/master/tutorials/Custom_Architecture.ipynb)
